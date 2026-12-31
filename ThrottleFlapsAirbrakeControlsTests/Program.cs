@@ -6,7 +6,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using HarmonyLib;
-using ThrottleControlPreview;
+using ThrottleFlapsAirbrakeControls;
 
 internal static class Program
 {
@@ -30,7 +30,7 @@ internal static class Program
             AirbrakeHoldSemantics();
             DeployPatchSignatures();
             FlapToastReportsUseVanillaSingleton();
-            Console.WriteLine("PASS: 15 throttle preview logic and signature tests");
+            Console.WriteLine("PASS: 15 Throttle, Flaps & Airbrake Controls logic and signature tests");
             return 0;
         }
         catch (Exception ex)
@@ -174,7 +174,7 @@ internal static class Program
         {
             pluginPath = Path.GetFullPath(Path.Combine(
                 AppContext.BaseDirectory,
-                @"..\..\..\..\ThrottleControlPreview\bin\Debug\netstandard2.1\ThrottleControlPreview.dll"));
+                @"..\..\..\..\ThrottleFlapsAirbrakeControls\bin\Debug\netstandard2.1\ThrottleFlapsAirbrakeControls.dll"));
         }
         Assert(File.Exists(pluginPath), "plugin DLL not found: " + pluginPath);
 
@@ -253,7 +253,7 @@ internal static class Program
 
     private static void HighLiftTargetIsStoredForEasing()
     {
-        Type transpilerType = typeof(Program).Assembly.GetType("ThrottleControlPreview.HighLiftTranspiler");
+        Type transpilerType = typeof(Program).Assembly.GetType("ThrottleFlapsAirbrakeControls.HighLiftTranspiler");
         Assert(transpilerType != null, "HighLiftTranspiler should be present");
         MethodInfo rewrite = transpilerType.GetMethod("RewriteTarget", BindingFlags.Public | BindingFlags.Static);
         Assert(rewrite != null, "HighLiftTranspiler.RewriteTarget should be present");
@@ -302,7 +302,7 @@ internal static class Program
 
     private static void HighLiftMovingPartsForceAnimated()
     {
-        Type movingPartsType = typeof(Program).Assembly.GetType("ThrottleControlPreview.HighLiftMovingParts");
+        Type movingPartsType = typeof(Program).Assembly.GetType("ThrottleFlapsAirbrakeControls.HighLiftMovingParts");
         Assert(movingPartsType != null, "HighLiftMovingParts should be present");
         MethodInfo force = movingPartsType.GetMethod("ForceAnimated", BindingFlags.Public | BindingFlags.Static);
         Assert(force != null, "HighLiftMovingParts.ForceAnimated should be present");
@@ -358,7 +358,7 @@ internal static class Program
         {
             pluginPath = Path.GetFullPath(Path.Combine(
                 AppContext.BaseDirectory,
-                @"..\..\..\..\ThrottleControlPreview\bin\Debug\netstandard2.1\ThrottleControlPreview.dll"));
+                @"..\..\..\..\ThrottleFlapsAirbrakeControls\bin\Debug\netstandard2.1\ThrottleFlapsAirbrakeControls.dll"));
         }
         Assert(File.Exists(pluginPath), "plugin DLL not found: " + pluginPath);
 
@@ -399,7 +399,7 @@ internal static class Program
         {
             pluginPath = Path.GetFullPath(Path.Combine(
                 AppContext.BaseDirectory,
-                @"..\..\..\..\ThrottleControlPreview\bin\Debug\netstandard2.1\ThrottleControlPreview.dll"));
+                @"..\..\..\..\ThrottleFlapsAirbrakeControls\bin\Debug\netstandard2.1\ThrottleFlapsAirbrakeControls.dll"));
         }
         Assert(File.Exists(pluginPath), "plugin DLL not found: " + pluginPath);
 

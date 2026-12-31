@@ -13,7 +13,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using NuclearOption.MissionEditorScripts;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
     internal static class NativeControls
     {
@@ -108,14 +108,14 @@ namespace ThrottleControlPreview
                     : AccessTools.Method(type, methodName, parameters);
                 if (target == null)
                 {
-                    log.LogWarning("Throttle Control Preview native controls: " + type.Name + "." + methodName + " not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native controls: " + type.Name + "." + methodName + " not found.");
                     return;
                 }
 
                 MethodInfo patch = typeof(NativeControls).GetMethod(patchName, BindingFlags.Static | BindingFlags.NonPublic);
                 if (patch == null)
                 {
-                    log.LogWarning("Throttle Control Preview native controls: patch method " + patchName + " not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native controls: patch method " + patchName + " not found.");
                     return;
                 }
 
@@ -127,13 +127,13 @@ namespace ThrottleControlPreview
                 {
                     harmony.Patch(target, postfix: new HarmonyMethod(patch));
                 }
-                log.LogInfo("Throttle Control Preview native controls: installed " +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native controls: installed " +
                     (prefix ? "prefix" : "postfix") + " " + type.Name + "." + methodName +
                     " -> " + patchName + ".");
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native controls: " + type.Name + "." + methodName + " patch failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native controls: " + type.Name + "." + methodName + " patch failed: " + ex.Message);
             }
         }
 
@@ -143,12 +143,12 @@ namespace ThrottleControlPreview
             {
                 if (__instance == null)
                 {
-                    log.LogWarning("Throttle Control Preview native registration: InputManager_Base instance was null.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: InputManager_Base instance was null.");
                     return;
                 }
                 if (!NativeRegistrationLogic.CanRegisterBeforeInit(ReInput.isReady))
                 {
-                    log.LogInfo("Throttle Control Preview native registration: skipped because Rewired is already initialized.");
+                    log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: skipped because Rewired is already initialized.");
                     return;
                 }
 
@@ -160,7 +160,7 @@ namespace ThrottleControlPreview
                 UserData data = __instance.userData;
                 if (data == null)
                 {
-                    log.LogWarning("Throttle Control Preview native registration: userData was null; keyboard fallback remains available.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: userData was null; keyboard fallback remains available.");
                     return;
                 }
 
@@ -173,7 +173,7 @@ namespace ThrottleControlPreview
                 ActionCategoryMap categoryMap = categoryMapField == null ? null : categoryMapField.GetValue(data) as ActionCategoryMap;
                 if (actions == null || categories == null || categoryMap == null)
                 {
-                    log.LogWarning("Throttle Control Preview native registration: serialized Rewired data is unavailable (actions=" +
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: serialized Rewired data is unavailable (actions=" +
                         (actions != null) + ", categories=" + (categories != null) + ", categoryMap=" + (categoryMap != null) + ").");
                     return;
                 }
@@ -192,7 +192,7 @@ namespace ThrottleControlPreview
                 }
                 if (anchor == null)
                 {
-                    log.LogWarning("Throttle Control Preview native registration: no action anchor was found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: no action anchor was found.");
                     return;
                 }
 
@@ -204,15 +204,15 @@ namespace ThrottleControlPreview
                 }
                 if (!IsUsableCategory(category, categoryMap))
                 {
-                    log.LogWarning("Throttle Control Preview native registration: no user-assignable category with a category-map entry was found; keyboard fallback remains available.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: no user-assignable category with a category-map entry was found; keyboard fallback remains available.");
                     return;
                 }
 
-                log.LogInfo("Throttle Control Preview native registration: pre-init raw actions=" + actions.Count +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: pre-init raw actions=" + actions.Count +
                     ", categories=" + categories.Count + ", anchor=" + anchor.name + "(" + anchor.id +
                     "), selected category=" + category.name + "(" + category.id + ") userAssignable=" + category.userAssignable +
                     ", categoryMapEntry=" + (categoryMap.IndexOfCategory(category.id) >= 0));
-                log.LogInfo("Throttle Control Preview native registration: category map before=" +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: category map before=" +
                     string.Join(",", categoryMap.ActionIdsInCategory(category.id)));
 
                 var existingIds = new List<int>(actions.Count);
@@ -234,12 +234,12 @@ namespace ThrottleControlPreview
                     if (existing != null)
                     {
                         ResolvedIds[i] = existing.id;
-                        log.LogInfo("Throttle Control Preview native registration: reusing " + ActionNames[i] +
+                        log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: reusing " + ActionNames[i] +
                             " with existing id=" + existing.id + " category=" + existing.categoryId);
                         if (existing.categoryId == category.id && categoryMap.IndexOfAction(category.id, existing.id) < 0)
                         {
                             bool added = categoryMap.AddAction(category.id, existing.id);
-                            log.LogInfo("Throttle Control Preview native registration: category-map repair for " +
+                            log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: category-map repair for " +
                                 ActionNames[i] + " added=" + added);
                         }
                         continue;
@@ -248,7 +248,7 @@ namespace ThrottleControlPreview
                     int actionId = plannedIds[i];
                     if (actionId < 0)
                     {
-                        log.LogWarning("Throttle Control Preview native action ID collision at " + DesiredIds[i] +
+                        log.LogWarning("Throttle, Flaps & Airbrake Controls native action ID collision at " + DesiredIds[i] +
                             "; only " + ActionNames[i] + " is disabled and its keyboard fallback remains available.");
                         continue;
                     }
@@ -273,12 +273,12 @@ namespace ThrottleControlPreview
                         if (!categoryMap.AddAction(category.id, actionId))
                         {
                             actions.Remove(created);
-                            log.LogWarning("Throttle Control Preview native registration: category-map insertion failed for " +
+                            log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: category-map insertion failed for " +
                                 ActionNames[i] + "; keyboard fallback remains available.");
                             continue;
                         }
                         ResolvedIds[i] = actionId;
-                        log.LogInfo("Throttle Control Preview native registration: created " + ActionNames[i] +
+                        log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: created " + ActionNames[i] +
                             " id=" + actionId + " type=" + actionType + " userAssignable=True category=" + category.id);
                     }
                     catch (Exception ex)
@@ -287,18 +287,18 @@ namespace ThrottleControlPreview
                         {
                             actions.Remove(created);
                         }
-                        log.LogWarning("Throttle Control Preview native registration: could not create " + ActionNames[i] +
+                        log.LogWarning("Throttle, Flaps & Airbrake Controls native registration: could not create " + ActionNames[i] +
                             "; keyboard fallback remains available: " + ex.Message);
                     }
                 }
 
-                log.LogInfo("Throttle Control Preview native registration: complete ids=" +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native registration: complete ids=" +
                     string.Join(",", ResolvedIds) + ", rawActions=" + actions.Count +
                     ", categoryMapAfter=" + string.Join(",", categoryMap.ActionIdsInCategory(category.id)));
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native action registration failed; keyboard fallback remains available: " + ex);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native action registration failed; keyboard fallback remains available: " + ex);
             }
         }
 
@@ -365,11 +365,11 @@ namespace ThrottleControlPreview
                 Array mappingSets = mappingSetsField == null ? null : mappingSetsField.GetValue(__instance) as Array;
                 if (mappingSets == null)
                 {
-                    log.LogInfo("Throttle Control Preview native mapping diagnostic: _mappingSets is unavailable.");
+                    log.LogInfo("Throttle, Flaps & Airbrake Controls native mapping diagnostic: _mappingSets is unavailable.");
                     return;
                 }
 
-                log.LogInfo("Throttle Control Preview native mapping diagnostic: mappingSets=" + mappingSets.Length);
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native mapping diagnostic: mappingSets=" + mappingSets.Length);
                 for (int i = 0; i < mappingSets.Length; i++)
                 {
                     object mappingSet = mappingSets.GetValue(i);
@@ -382,7 +382,7 @@ namespace ThrottleControlPreview
                     int mode = ReadInt(AccessTools.Field(setType, "_actionListMode"), mappingSet, -1);
                     int[] categoryIds = ReadIntArray(AccessTools.Field(setType, "_actionCategoryIds"), mappingSet);
                     int[] actionIds = ReadIntArray(AccessTools.Field(setType, "_actionIds"), mappingSet);
-                    log.LogInfo("Throttle Control Preview native mapping diagnostic: set=" + i +
+                    log.LogInfo("Throttle, Flaps & Airbrake Controls native mapping diagnostic: set=" + i +
                         " mapCategory=" + mapCategoryId + " mode=" + mode +
                         " categories=[" + string.Join(",", categoryIds) + "] actions=[" + string.Join(",", actionIds) + "]");
 
@@ -402,19 +402,19 @@ namespace ThrottleControlPreview
                                 visibleCount++;
                                 if (Array.IndexOf(ResolvedIds, action.id) >= 0)
                                 {
-                                    log.LogInfo("Throttle Control Preview native mapping diagnostic: visible preview action=" +
+                                    log.LogInfo("Throttle, Flaps & Airbrake Controls native mapping diagnostic: visible preview action=" +
                                         action.name + " id=" + action.id + " category=" + categoryId);
                                 }
                             }
                         }
-                        log.LogInfo("Throttle Control Preview native mapping diagnostic: category=" + categoryId +
+                        log.LogInfo("Throttle, Flaps & Airbrake Controls native mapping diagnostic: category=" + categoryId +
                             " userAssignable=" + categoryUserAssignable + " visibleActions=" + visibleCount);
                     }
                 }
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native mapping diagnostic failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native mapping diagnostic failed: " + ex.Message);
             }
         }
 
@@ -478,7 +478,7 @@ namespace ThrottleControlPreview
             catch (Exception ex)
             {
                 nativeAxisReadFailed = true;
-                log.LogWarning("Throttle Control Preview native axis read failed; button fallback remains available: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native axis read failed; button fallback remains available: " + ex.Message);
                 return false;
             }
         }
@@ -582,46 +582,46 @@ namespace ThrottleControlPreview
                 {
                     return;
                 }
-                log.LogInfo("Throttle Control Preview native settings: ControlsMenu.Start postfix received.");
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: ControlsMenu.Start postfix received.");
 
                 FieldInfo templateField = AccessTools.Field(typeof(ControlsMenu), "throttleUseRelative");
                 Toggle template = templateField == null ? null : templateField.GetValue(__instance) as Toggle;
                 if (template == null)
                 {
-                    log.LogWarning("Throttle Control Preview native settings: throttleUseRelative template was not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: throttleUseRelative template was not found.");
                     return;
                 }
-                log.LogInfo("Throttle Control Preview native settings: toggle template=" + template.name +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: toggle template=" + template.name +
                     ", parent=" + (template.transform.parent == null ? "<null>" : template.transform.parent.name));
 
                 enabledRow = CloneRow(
                     template,
-                    "ThrottleControlPreview_EnabledRow",
-                    "Throttle Control Preview (experimental)",
+                    "ThrottleFlapsAirbrakeControls_EnabledRow",
+                    "Throttle, Flaps & Airbrake Controls (experimental)",
                     enabledSetting.Value,
                     delegate(bool value) { enabledSetting.Value = value; SaveConfig(); });
                 splitRow = CloneRow(
                     template,
-                    "ThrottleControlPreview_SplitRow",
+                    "ThrottleFlapsAirbrakeControls_SplitRow",
                     "Throttle Preview: Two-Jet Split",
                     splitSetting.Value,
                     delegate(bool value) { splitSetting.Value = value; SaveConfig(); });
-                log.LogInfo("Throttle Control Preview native settings: enabledRow=" + (enabledRow != null) +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: enabledRow=" + (enabledRow != null) +
                     ", splitRow=" + (splitRow != null));
 
                 FieldInfo rateTemplateField = AccessTools.Field(typeof(ControlsMenu), "sensitivitySlider");
                 Slider rateTemplate = rateTemplateField == null ? null : rateTemplateField.GetValue(__instance) as Slider;
                 if (rateTemplate == null)
                 {
-                    log.LogWarning("Throttle Control Preview native settings: sensitivitySlider template was not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: sensitivitySlider template was not found.");
                 }
                 else
                 {
-                    log.LogInfo("Throttle Control Preview native settings: rate template=" + rateTemplate.name +
+                    log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: rate template=" + rateTemplate.name +
                         ", parent=" + (rateTemplate.transform.parent == null ? "<null>" : rateTemplate.transform.parent.name));
                     adjustRateRow = CloneRateRow(
                         rateTemplate,
-                        "ThrottleControlPreview_AdjustRateRow",
+                        "ThrottleFlapsAirbrakeControls_AdjustRateRow",
                         "Throttle Preview: Split Adjustment Rate",
                         ThrottleLogic.ClampAdjustmentRate(adjustRateSetting.Value),
                         delegate(float value)
@@ -629,15 +629,15 @@ namespace ThrottleControlPreview
                             adjustRateSetting.Value = ThrottleLogic.ClampAdjustmentRate(value);
                             SaveConfig();
                         });
-                    log.LogInfo("Throttle Control Preview native settings: adjustRateRow=" + (adjustRateRow != null));
+                    log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: adjustRateRow=" + (adjustRateRow != null));
                 }
                 SyncRows();
-                log.LogInfo("Throttle Control Preview native settings: rows synchronized; enabled=" + enabledSetting.Value +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: rows synchronized; enabled=" + enabledSetting.Value +
                     ", split=" + splitSetting.Value + ", rate=" + adjustRateSetting.Value);
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native settings rows failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings rows failed: " + ex.Message);
             }
         }
 
@@ -646,12 +646,12 @@ namespace ThrottleControlPreview
             Transform parent = template.transform.parent;
             if (parent == null)
             {
-                log.LogWarning("Throttle Control Preview native settings: row parent is null for " + rowName);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: row parent is null for " + rowName);
                 return null;
             }
 
             Transform existing = parent.Find(rowName);
-            log.LogInfo("Throttle Control Preview native settings: row=" + rowName +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: row=" + rowName +
                 (existing == null ? " will be cloned" : " already exists"));
             GameObject rowObject;
             if (existing != null)
@@ -667,7 +667,7 @@ namespace ThrottleControlPreview
             Toggle[] toggles = rowObject.GetComponentsInChildren<Toggle>(true);
             if (toggles.Length == 0)
             {
-                log.LogWarning("Throttle Control Preview native settings: cloned toggle row has no Toggle for " + rowName);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: cloned toggle row has no Toggle for " + rowName);
                 if (existing == null)
                 {
                     UnityEngine.Object.Destroy(rowObject);
@@ -691,7 +691,7 @@ namespace ThrottleControlPreview
             {
                 FixLayout.ForceRebuildRecursive(rect);
             }
-            log.LogInfo("Throttle Control Preview native settings: toggle row ready name=" + rowObject.name +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: toggle row ready name=" + rowObject.name +
                 ", label=" + label + ", toggles=" + toggles.Length + ", value=" + rowToggle.isOn);
             return rowToggle;
         }
@@ -706,12 +706,12 @@ namespace ThrottleControlPreview
             Transform parent = template.transform.parent;
             if (parent == null)
             {
-                log.LogWarning("Throttle Control Preview native settings: row parent is null for " + rowName);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: row parent is null for " + rowName);
                 return null;
             }
 
             Transform existing = parent.Find(rowName);
-            log.LogInfo("Throttle Control Preview native settings: row=" + rowName +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: row=" + rowName +
                 (existing == null ? " will be cloned" : " already exists"));
             GameObject rowObject;
             if (existing != null)
@@ -727,7 +727,7 @@ namespace ThrottleControlPreview
             Slider[] sliders = rowObject.GetComponentsInChildren<Slider>(true);
             if (sliders.Length == 0)
             {
-                log.LogWarning("Throttle Control Preview native settings: cloned slider row has no Slider for " + rowName);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: cloned slider row has no Slider for " + rowName);
                 if (existing == null)
                 {
                     UnityEngine.Object.Destroy(rowObject);
@@ -754,7 +754,7 @@ namespace ThrottleControlPreview
             {
                 FixLayout.ForceRebuildRecursive(rect);
             }
-            log.LogInfo("Throttle Control Preview native settings: slider row ready name=" + rowObject.name +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: slider row ready name=" + rowObject.name +
                 ", label=" + label + ", sliders=" + sliders.Length + ", value=" + rowSlider.value);
             return rowSlider;
         }
@@ -774,7 +774,7 @@ namespace ThrottleControlPreview
                 labels[0].text = label;
                 return;
             }
-            log.LogWarning("Throttle Control Preview native settings: row has no text label: " + rowObject.name);
+            log.LogWarning("Throttle, Flaps & Airbrake Controls native settings: row has no text label: " + rowObject.name);
         }
 
         private static void ControlsMenuInitializeStates(ControlsMenu __instance)
@@ -782,12 +782,12 @@ namespace ThrottleControlPreview
             try
             {
                 SyncRows();
-                log.LogInfo("Throttle Control Preview native settings: InitializeStates sync complete; rows=" +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: InitializeStates sync complete; rows=" +
                     (enabledRow != null) + "/" + (splitRow != null) + "/" + (adjustRateRow != null));
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native settings sync failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings sync failed: " + ex.Message);
             }
         }
 
@@ -808,12 +808,12 @@ namespace ThrottleControlPreview
                     adjustRateSetting.Value = ThrottleLogic.ClampAdjustmentRate(adjustRateRow.value);
                 }
                 SaveConfig();
-                log.LogInfo("Throttle Control Preview native settings: save complete; enabled=" + enabledSetting.Value +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: save complete; enabled=" + enabledSetting.Value +
                     ", split=" + splitSetting.Value + ", rate=" + adjustRateSetting.Value);
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native settings save failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings save failed: " + ex.Message);
             }
         }
 
@@ -826,12 +826,12 @@ namespace ThrottleControlPreview
                 adjustRateSetting.Value = ThrottleLogic.DefaultAdjustmentRate;
                 SaveConfig();
                 SyncRows();
-                log.LogInfo("Throttle Control Preview native settings: reset complete; enabled=false, split=false, rate=" +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls native settings: reset complete; enabled=false, split=false, rate=" +
                     adjustRateSetting.Value);
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native settings reset failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native settings reset failed: " + ex.Message);
             }
         }
 

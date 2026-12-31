@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
     /// <summary>
     /// Enables the vanilla rotation animation on high-lift moving parts at runtime.

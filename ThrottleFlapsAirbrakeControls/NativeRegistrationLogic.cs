@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
     public static class NativeRegistrationLogic
     {

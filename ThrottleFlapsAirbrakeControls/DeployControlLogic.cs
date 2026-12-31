@@ -1,6 +1,6 @@
 using System;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
     /// <summary>
     /// Pure, testable logic for the deploy-control additions (flaps toggle, airbrake hold).

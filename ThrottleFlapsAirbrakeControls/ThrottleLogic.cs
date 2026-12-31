@@ -1,6 +1,6 @@
 using System;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
     public static class ThrottleLogic
     {

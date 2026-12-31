@@ -1,6 +1,6 @@
-# Throttle, Flaps & Airbrake Controls 0.4.6
+# Throttle, Flaps & Airbrake Controls 0.5.0
 
-Removable BepInEx controls plugin for Nuclear Option 0.35.4. The technical mod ID remains `ThrottleControlPreview`.
+Removable BepInEx controls plugin for Nuclear Option 0.35.4. The technical mod ID and DLL name are `ThrottleFlapsAirbrakeControls`.
 
 ## Features
 
@@ -54,9 +54,9 @@ AirbrakeHold = None
 
 - Build: 0 errors; the existing `System.IO.Compression` reference-version warning remains.
 - Logic and signature tests: 15 passed against the installed DLL.
-- Installed v0.4.6 DLL SHA-256: `CDD381E9FF50767086533CAD7913F55E6ABFD28C04B47F6E26F0FB67B2F66548`.
+- Installed v0.5.0 DLL SHA-256: `8EC26D51FCEFA1060FA13FDFE0A8A3B0552CCEC5D2BEDFC81B0C93A3352844E5`.
 - Flap deployment/retraction and airbrake behavior were confirmed in game by the user. The flap toast was added after that playtest and has not yet been visually confirmed in game.
 
 ## Rollback
 
-Delete `BepInEx\plugins\ThrottleControlPreview.dll` and restart the game. The configuration file has no effect without the DLL.
+Delete `BepInEx\plugins\ThrottleFlapsAirbrakeControls.dll` and restart the game. The configuration file has no effect without the DLL.

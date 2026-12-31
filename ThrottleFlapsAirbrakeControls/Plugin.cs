@@ -9,9 +9,9 @@ using HarmonyLib;
 using NuclearOption.Jobs;
 using UnityEngine;
 
-namespace ThrottleControlPreview
+namespace ThrottleFlapsAirbrakeControls
 {
-    [BepInPlugin("com.opencode.throttlecontrolpreview", "Throttle, Flaps & Airbrake Controls", "0.4.6")]
+    [BepInPlugin("com.opencode.throttleflapsairbrakecontrols", "Throttle, Flaps & Airbrake Controls", "0.5.0")]
     public class Plugin : BaseUnityPlugin
     {
         private static ManualLogSource log;
@@ -99,14 +99,14 @@ namespace ThrottleControlPreview
             fAirbrakeAircraft = AccessTools.Field(typeof(Airbrake), "aircraft");
             fAirbrakeControlInputs = AccessTools.Field(typeof(Airbrake), "controlInputs");
 
-            harmony = new Harmony("com.opencode.throttlecontrolpreview");
+            harmony = new Harmony("com.opencode.throttleflapsairbrakecontrols");
             try
             {
                 NativeControls.Install(harmony, log, Config, cfgEnabled, cfgSplitEnabled, cfgAdjustRate);
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview native controls setup failed; keyboard fallback remains available: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls native controls setup failed; keyboard fallback remains available: " + ex.Message);
             }
             int patched = 0;
             try
@@ -119,10 +119,10 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogError("Throttle Control Preview: patch setup failed: " + ex);
+                log.LogError("Throttle, Flaps & Airbrake Controls: patch setup failed: " + ex);
             }
 
-            log.LogInfo("Throttle, Flaps & Airbrake Controls 0.4.6: " + patched +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls 0.5.0: " + patched +
                 " patch(es) installed. Preview is inert until Enabled=true. Use Controls options for preview switches/rate and Controls > Edit Bindings for native actions, or use the BepInEx config fallback. " +
                 "Split mode is limited to local aircraft with exactly two Turbojet/Turbofan engine states; it does not handle propellers, rotors, or ducted thrust. " +
                 "Deploy controls: the flaps toggle latches on first press, shows the same kind of HUD toast as vanilla system toggles, and drives flaps deployed/retracted independent of the gear; the airbrake deploys while held.");
@@ -133,7 +133,7 @@ namespace ThrottleControlPreview
             MethodInfo target = AccessTools.Method(typeof(PilotPlayerState), methodName);
             if (target == null)
             {
-                log.LogWarning("Throttle Control Preview: PilotPlayerState." + methodName + " not found.");
+                log.LogWarning("Throttle, Flaps & Airbrake Controls: PilotPlayerState." + methodName + " not found.");
                 return;
             }
             harmony.Patch(target,
@@ -146,7 +146,7 @@ namespace ThrottleControlPreview
             MethodInfo target = AccessTools.Method(type, "FixedUpdate");
             if (target == null)
             {
-                log.LogWarning("Throttle Control Preview: " + typeName + ".FixedUpdate not found.");
+                log.LogWarning("Throttle, Flaps & Airbrake Controls: " + typeName + ".FixedUpdate not found.");
                 return;
             }
             harmony.Patch(target,
@@ -228,7 +228,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview update failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls update failed: " + ex.Message);
             }
         }
 
@@ -315,7 +315,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview flap toast failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls flap toast failed: " + ex.Message);
             }
         }
 
@@ -459,7 +459,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview player-state patch failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls player-state patch failed: " + ex.Message);
             }
         }
 
@@ -512,7 +512,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview engine prefix failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls engine prefix failed: " + ex.Message);
                 return null;
             }
         }
@@ -575,7 +575,7 @@ namespace ThrottleControlPreview
                 return;
             }
             splitWarnings.Add(aircraft);
-            log.LogWarning("Throttle Control Preview split mode not applied to " + aircraft.name + ": " + reason + ".");
+            log.LogWarning("Throttle, Flaps & Airbrake Controls split mode not applied to " + aircraft.name + ": " + reason + ".");
         }
 
         private static void EnginePostfix(EngineOverrideState __state)
@@ -620,13 +620,13 @@ namespace ThrottleControlPreview
                 MethodInfo target = AccessTools.Method(type, methodName);
                 if (target == null)
                 {
-                    log.LogWarning("Throttle Control Preview deploy controls: " + type.Name + "." + methodName + " not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: " + type.Name + "." + methodName + " not found.");
                     return;
                 }
                 MethodInfo patch = typeof(Plugin).GetMethod(patchName, BindingFlags.Static | BindingFlags.NonPublic);
                 if (patch == null)
                 {
-                    log.LogWarning("Throttle Control Preview deploy controls: patch method " + patchName + " not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: patch method " + patchName + " not found.");
                     return;
                 }
                 if (prefix)
@@ -638,12 +638,12 @@ namespace ThrottleControlPreview
                     harmony.Patch(target, postfix: new HarmonyMethod(patch));
                 }
                 patched++;
-                log.LogInfo("Throttle Control Preview deploy controls: installed " +
+                log.LogInfo("Throttle, Flaps & Airbrake Controls deploy controls: installed " +
                     (prefix ? "prefix" : "postfix") + " " + type.Name + "." + methodName + " -> " + patchName + ".");
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview deploy controls: " + type.Name + "." + methodName + " patch failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: " + type.Name + "." + methodName + " patch failed: " + ex.Message);
             }
         }
 
@@ -655,21 +655,21 @@ namespace ThrottleControlPreview
                 MethodInfo patch = typeof(Plugin).GetMethod("HighLiftTargetTranspiler", BindingFlags.Static | BindingFlags.NonPublic);
                 if (target == null)
                 {
-                    log.LogWarning("Throttle Control Preview deploy controls: HighLiftDevice.FixedUpdate not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: HighLiftDevice.FixedUpdate not found.");
                     return;
                 }
                 if (patch == null)
                 {
-                    log.LogWarning("Throttle Control Preview deploy controls: high-lift transpiler not found.");
+                    log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: high-lift transpiler not found.");
                     return;
                 }
                 harmony.Patch(target, transpiler: new HarmonyMethod(patch));
                 patched++;
-                log.LogInfo("Throttle Control Preview deploy controls: installed transpiler HighLiftDevice.FixedUpdate -> HighLiftTargetTranspiler.");
+                log.LogInfo("Throttle, Flaps & Airbrake Controls deploy controls: installed transpiler HighLiftDevice.FixedUpdate -> HighLiftTargetTranspiler.");
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview deploy controls: high-lift patch failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls deploy controls: high-lift patch failed: " + ex.Message);
             }
         }
 
@@ -710,7 +710,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview high-lift override failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls high-lift override failed: " + ex.Message);
                 return vanillaTarget;
             }
         }
@@ -760,7 +760,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview flap override failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls flap override failed: " + ex.Message);
             }
         }
 
@@ -795,7 +795,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview airbrake override failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls airbrake override failed: " + ex.Message);
             }
         }
 
@@ -813,7 +813,7 @@ namespace ThrottleControlPreview
             }
             catch (Exception ex)
             {
-                log.LogWarning("Throttle Control Preview airbrake restore failed: " + ex.Message);
+                log.LogWarning("Throttle, Flaps & Airbrake Controls airbrake restore failed: " + ex.Message);
             }
         }
 

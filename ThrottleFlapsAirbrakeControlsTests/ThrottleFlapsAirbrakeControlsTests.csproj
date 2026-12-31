@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\ThrottleFlapsAirbrakeControls\ThrottleLogic.cs" Link="ThrottleLogic.cs" />
+    <Compile Include="..\ThrottleFlapsAirbrakeControls\NativeRegistrationLogic.cs" Link="NativeRegistrationLogic.cs" />
+    <Compile Include="..\ThrottleFlapsAirbrakeControls\DeployControlLogic.cs" Link="DeployControlLogic.cs" />
+    <Compile Include="..\ThrottleFlapsAirbrakeControls\HighLiftTranspiler.cs" Link="HighLiftTranspiler.cs" />
+    <Compile Include="..\ThrottleFlapsAirbrakeControls\HighLiftMovingParts.cs" Link="HighLiftMovingParts.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option\BepInEx\core\0Harmony.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
