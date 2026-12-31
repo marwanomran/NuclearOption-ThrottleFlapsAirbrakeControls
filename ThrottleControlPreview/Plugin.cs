@@ -11,7 +11,7 @@ using UnityEngine;
 
 namespace ThrottleControlPreview
 {
-    [BepInPlugin("com.opencode.throttlecontrolpreview", "Throttle Control Preview", "0.4.5")]
+    [BepInPlugin("com.opencode.throttlecontrolpreview", "Throttle, Flaps & Airbrake Controls", "0.4.6")]
     public class Plugin : BaseUnityPlugin
     {
         private static ManualLogSource log;
@@ -122,7 +122,7 @@ namespace ThrottleControlPreview
                 log.LogError("Throttle Control Preview: patch setup failed: " + ex);
             }
 
-            log.LogInfo("Throttle Control Preview 0.4.5: " + patched +
+            log.LogInfo("Throttle, Flaps & Airbrake Controls 0.4.6: " + patched +
                 " patch(es) installed. Preview is inert until Enabled=true. Use Controls options for preview switches/rate and Controls > Edit Bindings for native actions, or use the BepInEx config fallback. " +
                 "Split mode is limited to local aircraft with exactly two Turbojet/Turbofan engine states; it does not handle propellers, rotors, or ducted thrust. " +
                 "Deploy controls: the flaps toggle latches on first press, shows the same kind of HUD toast as vanilla system toggles, and drives flaps deployed/retracted independent of the gear; the airbrake deploys while held.");
